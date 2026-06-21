@@ -16,8 +16,7 @@ Outside that window, only user-defined triggers in
 ## How to render
 
 1. Check `state.preferences.easter_eggs`. If `false`, stop.
-2. Check session counter (read from `state.json.last_action` history or
-   in-memory): if already fired ≥ 2 times this session, stop.
+2. Check session counter — session ≈ chapter session; switching chapters resets the cap. The counter source is the length of `chapter-state.json.easter_eggs_fired`. If already fired ≥ 2 times this session, stop.
 3. Roll a ~30% chance. If it fails, stop.
 4. Otherwise sample one entry — 80% from `pool.short`, 20% from `pool.long`.
 5. Merge with user pool from `<course-root>/.review-agent/easter-eggs.user.md`

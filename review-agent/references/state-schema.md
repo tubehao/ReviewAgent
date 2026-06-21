@@ -92,7 +92,7 @@ Records every file scanned in `src/` and every move executed.
 
 ## Mutation rules
 
-- Always read the existing file first, mutate in-memory, then write back atomically.
+- Always read the existing file first, mutate in-memory, then write back atomically. Write to `<file>.tmp` first, then rename over the original. Never partial-write the destination.
 - `state.last_updated` must be set to current UTC ISO-8601 on every write.
 - For new chapters, append to `state.chapters` and initialize a fresh
   `chapter-state.json` with empty arrays.

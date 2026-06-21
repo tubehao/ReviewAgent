@@ -1,8 +1,6 @@
 import re
 from pathlib import Path
 
-import pytest
-
 
 def test_fixture_sample_course_has_minimum_materials(repo_root: Path):
     src = repo_root / "tests" / "fixtures" / "sample-course" / "src"

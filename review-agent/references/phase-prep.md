@@ -11,7 +11,7 @@ interrupt at any step ("停"/"先这样").
 2. For each file collect: relative path, extension, size, mtime, content
    hash (first 12 hex chars of SHA-256 over file bytes).
 3. Classify type — rules first, LLM tie-break:
-   - Filename matches `slide|课件|lecture|讲义|讲义` → **课件**
+   - Filename matches `slide|课件|lecture|讲义` → **课件**
    - Filename matches `真题|试题|exam|期末|期中|past` → **往年题**
    - Filename matches `大纲|syllabus|outline|教学计划` → **大纲**
    - Filename matches `讲稿|transcript|字幕|录像` → **讲稿** (or **转录** if text)

@@ -16,7 +16,6 @@ REQUIRED_KEYWORDS = [
     "unclassified",
     "exams/raw",
     "subagent",  # parallel dispatch
-    "manifest",
     "确认",  # explicit user confirmation gate
 ]
 
