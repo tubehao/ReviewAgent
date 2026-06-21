@@ -11,11 +11,28 @@ Copy `review-agent/` into one of:
 - Claude Code: `~/.claude/skills/review-agent/`
 - Codex: `~/.codex/skills/review-agent/` or reference from project `AGENTS.md`
 
+Then in any course directory, run `/review-agent` or just say "开始复习".
+
+## Layout
+
+```
+review-agent/           # shippable skill package
+├── SKILL.md            # router + onboarding (< 100 lines)
+├── references/         # phase flows, easter eggs, schema doc
+├── schemas/            # JSON schemas for state files
+└── assets/             # outline.md template
+
+tests/                  # dev only
+docs/superpowers/       # spec + plan
+```
+
 ## Develop
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-pytest
+pytest -v
 ```
+
+See `MANUAL-E2E.md` for the manual LLM-driven end-to-end walkthrough.
