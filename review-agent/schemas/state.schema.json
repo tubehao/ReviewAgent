@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://review-agent/schemas/state.schema.json",
+  "title": "Review Agent Global State",
+  "type": "object",
+  "required": ["version", "course_root", "current_phase", "preferences", "chapters", "exam_dates"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": 1},
+    "course_root": {"type": "string"},
+    "current_chapter": {"type": "string"},
+    "current_phase": {"enum": ["onboarding", "prep", "learn", "summary", "exam", "idle"]},
+    "current_segment": {"type": "integer", "minimum": 0},
+    "last_action": {"type": "string"},
+    "last_updated": {"type": "string", "format": "date-time"},
+    "preferences": {
+      "type": "object",
+      "required": ["easter_eggs", "verbosity"],
+      "additionalProperties": false,
+      "properties": {
+        "easter_eggs": {"type": "boolean"},
+        "verbosity": {"enum": ["high", "normal", "low"]}
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "source": {"enum": ["outline", "filename", "llm"]},
+          "phase": {"enum": ["prep-done", "learn", "summary-done"]},
+          "completion": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "exam_dates": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "format": "date"}
+    }
+  }
+}

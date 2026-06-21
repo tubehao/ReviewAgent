@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://review-agent/schemas/src-index.schema.json",
+  "title": "Source Material Index",
+  "type": "object",
+  "required": ["files", "moves"],
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "type", "size", "hash", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {"type": "string"},
+          "type": {"enum": ["课件", "讲稿", "转录", "往年题", "大纲", "未知"]},
+          "size": {"type": "integer", "minimum": 0},
+          "hash": {"type": "string"},
+          "status": {"enum": ["pending", "moved", "unclassified"]},
+          "target": {"type": "string"}
+        }
+      }
+    },
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "ts"],
+        "additionalProperties": false,
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "ts": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}

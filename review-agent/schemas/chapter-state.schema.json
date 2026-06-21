@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://review-agent/schemas/chapter-state.schema.json",
+  "title": "Per-Chapter State",
+  "type": "object",
+  "required": ["phase", "outline_baseline", "implicit_difficulties", "wrong_questions", "completed_segments", "easter_eggs_fired", "outline_edits"],
+  "additionalProperties": false,
+  "properties": {
+    "phase": {"enum": ["prep-done", "learn", "summary-done"]},
+    "outline_baseline": {
+      "type": "object",
+      "required": ["hash", "lines"],
+      "additionalProperties": false,
+      "properties": {
+        "hash": {"type": "string"},
+        "lines": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "implicit_difficulties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["concept", "signal", "segment", "ts"],
+        "additionalProperties": false,
+        "properties": {
+          "concept": {"type": "string"},
+          "signal": {"type": "string"},
+          "segment": {"type": "integer"},
+          "ts": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "wrong_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["segment", "q_ref", "user_answer", "correct"],
+        "additionalProperties": false,
+        "properties": {
+          "segment": {"type": "integer"},
+          "q_ref": {"type": "string"},
+          "user_answer": {"type": "string"},
+          "correct": {"type": "boolean"}
+        }
+      }
+    },
+    "completed_segments": {"type": "array", "items": {"type": "integer"}},
+    "easter_eggs_fired": {"type": "array", "items": {"type": "string"}},
+    "outline_edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line", "op", "ts"],
+        "additionalProperties": false,
+        "properties": {
+          "line": {"type": "string"},
+          "op": {"enum": ["deleted", "struck", "added"]},
+          "ts": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}
