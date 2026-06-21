@@ -38,6 +38,7 @@ Structure (sections in order):
 
 ## 必须吃透的（高权重）
 ### <概念>
+- 是什么 / 为什么引入：<1-2 行，先说清这个概念是什么、为什么要引入它，再展开>
 - 直觉：<3 行>
 - 核心公式 / 步骤：<伪代码>
 - 你踩过的坑：<引用 chapter-state.json 中的具体 implicit_difficulties or wrong_questions entry>

@@ -29,3 +29,9 @@ def test_phase_summary_exam_handoff_present(skill_root: Path):
     text = (skill_root / "references" / "phase-summary.md").read_text()
     assert "试题" in text
     assert "phase-exam" in text or "进入试题阶段" in text
+
+
+def test_phase_summary_high_weight_has_concept_introduction_principle(skill_root: Path):
+    text = (skill_root / "references" / "phase-summary.md").read_text()
+    assert "是什么" in text
+    assert "为什么引入" in text
