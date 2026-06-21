@@ -9,6 +9,7 @@ SCHEMA_NAMES = [
     "state.schema.json",
     "chapter-state.schema.json",
     "src-index.schema.json",
+    "exams-index.schema.json",
 ]
 
 
@@ -75,3 +76,37 @@ def test_src_index_schema_accepts_minimal(skill_root: Path):
         "moves": [],
     }
     Draft202012Validator(schema).validate(sample)
+
+
+def test_exams_index_schema_accepts_minimal(skill_root: Path):
+    schema = json.loads((skill_root / "schemas" / "exams-index.schema.json").read_text())
+    sample = [
+        {
+            "exam": "2023期末.md",
+            "q_num": "3(2)",
+            "type": "计算",
+            "concepts": ["卷积"],
+            "stem": "求 x(t)*h(t) 当 ...",
+            "answer": "y(t) = ...",
+            "difficulty": "难",
+            "stem_hash": "0123456789abcdef",
+        }
+    ]
+    Draft202012Validator(schema).validate(sample)
+
+
+def test_exams_index_schema_rejects_short_hash(skill_root: Path):
+    from jsonschema import ValidationError
+    schema = json.loads((skill_root / "schemas" / "exams-index.schema.json").read_text())
+    bad = [
+        {
+            "exam": "2023期末.md",
+            "q_num": "1",
+            "type": "选择",
+            "concepts": ["A"],
+            "stem": "...",
+            "stem_hash": "tooshort",
+        }
+    ]
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(bad)

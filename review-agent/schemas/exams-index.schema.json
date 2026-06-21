@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://review-agent/schemas/exams-index.schema.json",
+  "title": "Exams Index",
+  "description": "Tagged inventory of every question extracted from exams/raw/, used by phase-exam Step 1 output and Step 2 verbatim-copy detection.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["exam", "q_num", "type", "concepts", "stem", "stem_hash"],
+    "additionalProperties": false,
+    "properties": {
+      "exam": {"type": "string"},
+      "q_num": {"type": "string"},
+      "type": {"enum": ["选择", "判断", "填空", "简答", "计算", "推导", "证明"]},
+      "concepts": {
+        "type": "array",
+        "items": {"type": "string"},
+        "minItems": 1
+      },
+      "stem": {"type": "string"},
+      "answer": {"type": "string"},
+      "difficulty": {"enum": ["易", "中", "难"]},
+      "stem_hash": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{16}$"
+      }
+    }
+  }
+}
