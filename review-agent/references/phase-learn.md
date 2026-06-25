@@ -66,8 +66,19 @@ On entering segment N:
      - 为什么需要它：<1 句引入动机>
      - 定义：<一句话>
      - 直觉：<比喻或图景>
+     - 怎么用：<拿到题目后具体的操作步骤，编号 1./2./3.，写"手指头怎么动">
      - 与之前的关系：<引用 [link]>
      - 来源：raw/slides/xxx §3
+
+   ## 手把手算一遍
+   <对本段每个可计算/可推导/有固定流程的概念，至少给一个带真实数字的完整算例。
+   要求：把每一步都写出来（不能跳步），让用户能照着复现。优先用 pseudocode/编号步骤/逐行表格。>
+   - 例：势能法 · 栈，初始空栈，依次 PUSH a、PUSH b、MULTIPOP(2)
+     1. Φ=栈中元素数，初始 Φ₀=0
+     2. PUSH a：c=1，Φ:0→1，ĉ=1+(1−0)=2
+     3. PUSH b：c=1，Φ:1→2，ĉ=1+(2−1)=2
+     4. MULTIPOP(2)：c=2，Φ:2→0，ĉ=2+(0−2)=0
+     5. 合计 ĉ=4 ≥ 真实 c=4 ✓
 
    ## 易错点
    - ...
@@ -90,6 +101,10 @@ On entering segment N:
    - Avoid prose blocks of ≥ 4 consecutive lines. Prefer bullets,
      pseudocode fences, and tables.
    - Every core 要点 must include both `为什么需要它` and `直觉` lines.
+   - **任何涉及计算、推导、或有固定执行流程的概念，必须给出可操作的步骤
+     （`怎么用` 行）并在 `手把手算一遍` 里配一个带真实数字的完整算例**。
+     直觉/比喻只能用来**辅助**理解，不能**替代**具体做法——只打比方不给步骤
+     算笔记不合格。用户考试考的是"会算"，不是"听懂了个大概"。
    - 大白话 always; do not stack new jargon on jargon.
 
 5. After writing, tell the user the file path and the "学完这段你应该
